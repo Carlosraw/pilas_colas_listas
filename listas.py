@@ -7,22 +7,38 @@ class Node:
         self.data = data
         self.next = None
 
-# TODO 5: Lista enlazada simple
+# 5: Lista enlazada simple
 class LinkedList:
     def __init__(self):
         self.head = None
 
     def insert_front(self, data):
-        # TODO: implementar
-        pass
+        new_node = Node(data)
+        new_node.next = self.head
+        self.head = new_node
 
     def insert_end(self, data):
-        # TODO: implementar
-        pass
+        new_node = Node(data)
+
+        if self.head is None:
+            self.head = new_node
+            return
+        
+        temp = self.head
+        while temp.next:
+            temp = temp.next
+
+        temp.next = new_node
 
     def traverse(self):
-        # TODO: recorrer la lista e imprimir
-        pass
+        # recorrer la lista e imprimir
+        temp = self.head
+        
+        while temp:
+            print(temp.data, end=" -> ")
+            temp = temp.next
+        print("None")
+        
 
 # Nodo para lista doblemente enlazada
 class DNode:
@@ -31,26 +47,58 @@ class DNode:
         self.prev = None
         self.next = None
 
-# TODO 6: Lista doblemente enlazada
+# 6: Lista doblemente enlazada
 class DoublyLinkedList:
     def __init__(self):
         self.head = None
 
     def insert_front(self, data):
-        # TODO: implementar
-        pass
+        new_node = DNode(data)
+
+        if self.head is not None:
+            self.head.prev = new_node
+            new_node.next = self.head
+            
+        self.head = new_node
 
     def insert_end(self, data):
-        # TODO: implementar
-        pass
+        new_node = DNode(data)
+
+        if self.head is None:
+            self.head = new_node
+            return
+        
+        temp = self.head
+        while temp.next:
+            temp = temp.next
+
+        temp.next = new_node
+        new_node.prev = temp
 
     def traverse_forward(self):
-        # TODO: recorrer hacia adelante
-        pass
+        # recorrer hacia adelante
+        temp = self.head
+
+        while temp:
+            print(temp.data, end=" <-> ")
+            temp = temp.next
+        print("None")
 
     def traverse_backward(self):
-        # TODO: recorrer hacia atrás
-        pass
+        # recorrer hacia atrás
+        temp = self.head
+
+        if temp is None:
+            return
+        
+        while temp.next:
+            temp = temp.next
+
+        while temp:
+            print(temp.data, end=" <-> ")
+            temp = temp.prev
+        
+        print("None")
 
 if __name__ == "__main__":
     print("== Listas Enlazadas ==")

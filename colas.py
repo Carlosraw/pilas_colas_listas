@@ -3,17 +3,37 @@
 from collections import deque
 import heapq
 
-# TODO 3: Simulación de turnos con cola
+# 3: Simulación de turnos con cola
 def simulacion_turnos(clientes):
     # clientes: lista con nombres o números de clientes
-    # TODO: encolar y desencolar con deque
-    pass
+    # encolar y desencolar con deque
+    cola = deque()
 
-# TODO 4: Cola de prioridad de tareas con heapq
+    for cliente in clientes:
+        cola.append(cliente)
+        print(f"Llega: {cliente}")
+
+    print("\nAtendiendo clientes...\n")
+
+    while cola:
+        cliente = cola.popleft()
+        print(f"Se atiende: {cliente}")
+
+# 4: Cola de prioridad de tareas con heapq
 def cola_prioridad(tareas):
     # tareas: lista de tuplas (prioridad, tarea)
-    # TODO: usar heapq para atender en orden de prioridad
-    pass
+    # usar heapq para atender en orden de prioridad
+    heap = []
+
+    for tarea in tareas:
+        heapq.heappush(heap, tarea)
+        print(f"Se agrega: {tarea}")
+
+    print("\nAtendiendo tareas por prioridad...\n")
+
+    while heap:
+        prioridad, tarea = heapq.heappop(heap)
+        print(f"Se atiende: {tarea} con prioridad {prioridad}")
 
 if __name__ == "__main__":
     print("== Colas ==")
